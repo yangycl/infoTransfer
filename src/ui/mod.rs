@@ -368,15 +368,15 @@ impl ChatApp {
 		if self.pending_invites.is_empty() {
 			ui.label(RichText::new("目前沒有待處理邀請").color(Color32::GRAY));
 		} else {
-			for invite in &self.pending_invites {
+			let invites = self.pending_invites.clone();
+			for invite in invites {
 				ui.horizontal(|ui| {
 					ui.label(format!("{} 邀請你聊天", invite.username));
-					let inviter_id = invite.inviter_id;
 					if ui
 						.add_enabled(!self.busy, egui::Button::new("接受"))
 						.clicked()
 					{
-						self.accept_invite(inviter_id);
+						self.accept_invite(invite.inviter_id);
 					}
 				});
 			}
