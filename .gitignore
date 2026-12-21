@@ -2,7 +2,7 @@
 node_modules/
 
 # Environment variables
-.env
+
 .env.*
 !.env.example
 
@@ -16,3 +16,7 @@ supabase/.temp/
 # Logs
 *.log
 npm-debug.log*
+
+# Added by cargo
+
+/target
